@@ -1,0 +1,150 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+.login-container,
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card,
+.dashboard-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1,
+.dashboard-card h1 {
+    color: #172554;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.login-card p,
+.dashboard-card p {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.dashboard-card {
+    max-width: 500px;
+    text-align: center;
+}
+
+.admin-dashboard {
+    background: #eff6ff;
+}
+
+.user-dashboard {
+    background: #f0fdf4;
+}
+
+.admin-dashboard .dashboard-card {
+    border-top: 5px solid #2563eb;
+}
+
+.user-dashboard .dashboard-card {
+    border-top: 5px solid #16a34a;
+}
+
+.admin-dashboard button {
+    background: #2563eb;
+}
+
+.user-dashboard button {
+    background: #16a34a;
+}
+.login-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+.switch-form {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.switch-form span {
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.success {
+    color: #16a34a;
+    margin-top: 15px;
+    font-size: 14px;
+}

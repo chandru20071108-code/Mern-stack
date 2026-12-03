@@ -1,0 +1,39 @@
+/* Self-contained styles for the Projects section (imported by ProjectCard.jsx) */
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.2rem); margin-top: 1rem; }
+.pcard-wrap { display: flex; }
+/* static card: no tilt, no lift, only a soft glow on hover */
+.pcard { width: 100%; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; transform: none !important; transition: border-color .3s ease, box-shadow .3s ease; }
+.pcard:hover { border-color: rgba(220, 230, 242, .32); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 34px rgba(22, 119, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .16); }
+
+.pcard__visual { position: relative; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); }
+.pcard__visual--video { background: radial-gradient(circle at 75% 15%, rgba(230, 57, 70, .25), transparent 55%), linear-gradient(160deg, #0d1a3a, #060d1f); }
+.pcard__visual--sensor { background: radial-gradient(circle at 25% 15%, rgba(46, 230, 166, .22), transparent 55%), linear-gradient(160deg, #0a2634, #06121f); }
+.pcard__visual--movie { background: radial-gradient(circle at 50% 0%, rgba(22, 119, 255, .35), transparent 60%), linear-gradient(160deg, #0b1e48, #061025); }
+.pcard__visual--link { background: radial-gradient(circle at 80% 80%, rgba(230, 57, 70, .25), transparent 55%), linear-gradient(160deg, #0d1a3a, #060d1f); }
+.pcard__svg { display: block; width: 100%; height: 100%; }
+.pcard__badge { position: absolute; left: 1rem; top: 1rem; z-index: 2; padding: .3rem .8rem; border-radius: 999px; font: 600 .74rem/1.4 var(--font-h); color: #fff; background: rgba(5, 11, 24, .74); border: 1px solid rgba(220, 230, 242, .28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* Text, in reading order: title, description, divider, highlights */
+.pcard__body { display: flex; flex-direction: column; flex: 1; padding: 1.7rem 1.8rem 1.8rem; }
+.pcard__body h3 { margin: 0 0 .6rem; font: 700 clamp(1.35rem, 2.2vw, 1.65rem)/1.2 var(--font-h); letter-spacing: -.015em; color: #fff; }
+.pcard__desc { margin: 0; font: 400 .95rem/1.7 var(--font); color: #a9b8cf; }
+.pcard__sub { margin: 1.4rem 0 .8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 600 .8rem/1 var(--font-h); letter-spacing: .04em; color: var(--muted); }
+.pcard__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+.pcard__list li { position: relative; padding-left: 1.4rem; font: 500 .9rem/1.45 var(--font); color: var(--silver); }
+.pcard__list li::before { content: ''; position: absolute; left: 0; top: .35em; width: .65rem; height: .65rem; background: var(--red); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.pcard__repo { align-self: flex-start; margin-top: 1.4rem; }
+
+/* Illustration animations */
+.a-flow path { animation: pc-dash 1.4s linear infinite; }
+.a-scan { animation: pc-scan 2.8s ease-in-out infinite alternate; }
+.a-trace { stroke-dasharray: 360; animation: pc-trace 3.4s ease-in-out infinite; }
+.a-pulse, .a-node { animation: pc-pulse 2.4s ease-in-out infinite; }
+.a-chev { animation: pc-chev 1.6s ease-in-out infinite; }
+@keyframes pc-dash { to { stroke-dashoffset: -18; } }
+@keyframes pc-scan { from { transform: translateY(0); } to { transform: translateY(92px); } }
+@keyframes pc-trace { 0% { stroke-dashoffset: 360; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes pc-pulse { 50% { opacity: .6; } }
+@keyframes pc-chev { 50% { transform: translateY(8px); opacity: .5; } }
+@media (max-width: 980px) { .pcard__list { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } .pcard__body { padding: 1.5rem 1.4rem 1.5rem; } .pcard__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .pcard__list { grid-template-columns: 1fr; } }
